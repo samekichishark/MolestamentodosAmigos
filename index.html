@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Molestamento dos Amigos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: url('fundo.jpg') center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .caixa {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      color: white;
+      width: 90%;
+      max-width: 360px;
+    }
+    h1 { margin-top: 0; }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #ffcc00;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #menu { display: none; }
+    .jogo {
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="caixa">
+    <div id="entrada">
+      <h1>Arcade dos Amigos</h1>
+      <input id="nome" type="text" placeholder="Digite seu nome">
+      <button onclick="entrar()">Entrar</button>
+    </div>
+
+    <div id="menu">
+      <h1>Olá, <span id="nomeJogador"></span>!</h1>
+      <p>Seus pontos: <span id="pontos">0</span></p>
+      <div class="jogo"><button onclick="alert('Em breve!')">Desenha e Adivinha</button></div>
+      <div class="jogo"><button onclick="alert('Em breve!')">Verdadeiro ou Falso</button></div>
+      <div class="jogo"><button onclick="alert('Em breve!')">Quem Sou Eu</button></div>
+      <button onclick="sair()">Sair</button>
+    </div>
+  </div>
+
+  <script>
+    function entrar() {
+      var nome = document.getElementById('nome').value.trim();
+      if (!nome) { alert('Digite seu nome!'); return; }
+      localStorage.setItem('nome', nome);
+      mostrarMenu();
+    }
+
+    function mostrarMenu() {
+      var nome = localStorage.getItem('nome');
+      var pontos = localStorage.getItem('pontos_' + nome) || 0;
+      document.getElementById('nomeJogador').textContent = nome;
+      document.getElementById('pontos').textContent = pontos;
+      document.getElementById('entrada').style.display = 'none';
+      document.getElementById('menu').style.display = 'block';
+    }
+
+    function sair() {
+      localStorage.removeItem('nome');
+      location.reload();
+    }
+
+    if (localStorage.getItem('nome')) { mostrarMenu(); }
+  </script>
+</body>
+</html>
